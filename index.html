@@ -210,6 +210,10 @@ html.rv-on .rv.in{opacity:1;transform:none}
 .zap-h .ics{margin-left:auto;display:flex;gap:18px;align-items:center}
 .zap-h .ics svg{width:21px;height:21px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .bl{display:inline-block;filter:blur(4px);user-select:none}
+
+.hero .stats b{font-size:clamp(3rem,15vw,4.6rem);line-height:1;font-weight:700;color:var(--amarelo)}
+.hero .stats b span{font-size:inherit;color:inherit;max-width:none;font-weight:inherit;font-variant-numeric:tabular-nums}
+@media(min-width:720px){.hero .stats b{font-size:clamp(3rem,6vw,4.8rem)}}
 </style>
 </head>
 <body id="topo">
@@ -394,7 +398,7 @@ h.classList.add('rv-on');
 var sel='.hero .stats>div,.srv,.passos li,.gmn .box,.gmn li,.zap,.socia,details,.sub,section h2,.cta-s,.mapa,.licoes li';
 var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){var el=x.target;el.classList.add('in');io.unobserve(el);el.querySelectorAll&&el.matches('.stats>div')&&count(el)}})},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
 document.querySelectorAll(sel).forEach(function(el){var i=Array.prototype.indexOf.call(el.parentNode.children,el);el.style.setProperty('--d',Math.min(i,5)*.09+'s');el.classList.add('rv');io.observe(el)});
-function count(el){var s=el.querySelector('[data-n]');if(!s)return;var to=+s.dataset.n,t0=null;s.textContent='0';function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/1400,1);s.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+function count(el){var s=el.querySelector('[data-n]');if(!s)return;var to=+s.dataset.n,t0=null;s.textContent='1';function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/2000,1);s.textContent=Math.round(1+(to-1)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
 })()</script>
 </body>
 </html>
